@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LIF | No dejés caer el sabor</title>
+    <meta
+      name="description"
+      content="Landing de expectativa para descubrir pistas de los nuevos sabores LIF."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#juego">Saltar al juego</a>
+
+    <header class="site-header" aria-label="Navegacion principal">
+      <a class="brand-mark" href="#juego" aria-label="LIF inicio">
+        <img src="./assets/lif-logo.png" alt="LIF" />
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#juego">Juego</a>
+        <a href="#registro">Pistas</a>
+        <a href="#reto">Reto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="game-hero" id="juego" aria-labelledby="game-title">
+        <img class="leaf leaf-left" src="./assets/lif-leaf.png" alt="" />
+        <img class="leaf leaf-right" src="./assets/lif-citrus.png" alt="" />
+
+        <div class="hero-copy">
+          <p class="eyebrow">Próximamente</p>
+          <h1 id="game-title">Algo está por cambiar.</h1>
+          <p class="hero-subtitle">
+            Atrapá sabores actuales de LIF. Cada 4 frutas atrapadas desbloquean una
+            pista de lo nuevo que viene.
+          </p>
+          <div class="hero-actions" aria-label="Acciones del juego">
+            <button class="primary-action" id="startGame" type="button">
+              Jugar ahora
+            </button>
+            <button class="ghost-action" id="resetGame" type="button">
+              Intentar de nuevo
+            </button>
+          </div>
+          <a class="scroll-hint" href="#registro" aria-label="Ver más contenido">
+            Hay más pistas abajo
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="game-shell" aria-label="Juego de frutas LIF">
+          <div class="play-area">
+            <div class="stage-wrap">
+              <canvas id="flavorGame" width="960" height="600"></canvas>
+              <div class="screen-layer is-visible" id="gameIntro" role="status">
+                <div class="intro-card">
+                  <p>Que no caiga el sabor.</p>
+                  <span>Mové el vaso. 4 frutas atrapadas = 1 pista. Si se caen 3, perdés.</span>
+                </div>
+              </div>
+              <div class="clue-toast" id="clueToast" role="status" aria-live="polite"></div>
+              <div class="screen-layer result-layer" id="gameResult" role="status">
+                <p class="result-kicker">Juego terminado</p>
+                <h2 id="resultTitle">Pistas desbloqueadas</h2>
+                <p id="resultCopy"></p>
+                <button class="primary-action compact" id="shareScore" type="button">
+                  Copiar resultado
+                </button>
+              </div>
+            </div>
+
+            <div class="mystery-list" id="mysteryList"></div>
+          </div>
+
+          <aside class="radar-panel" aria-label="Progreso del juego">
+            <div class="score-row">
+              <div>
+                <span class="panel-label">Score</span>
+                <strong id="scoreValue">0</strong>
+              </div>
+              <div>
+                <span class="panel-label">Frutas</span>
+                <strong><span id="fruitValue">0</span>/12</strong>
+              </div>
+              <div>
+                <span class="panel-label">Vidas</span>
+                <strong id="livesValue">3</strong>
+              </div>
+            </div>
+
+            <div class="how-to-card">
+              <strong>Cómo se juega</strong>
+              <p>
+                Salvá sabores LIF con el vaso. Cada 4 frutas atrapadas
+                revelan una pista. Tres caídas terminan el turno.
+              </p>
+            </div>
+
+            <div class="flavor-bank" aria-label="Sabores actuales incluidos">
+              <strong>Sabores que caen</strong>
+              <div class="flavor-grid">
+                <span class="flavor-chip flavor-lemon"><i aria-hidden="true"></i>Limón</span>
+                <span class="flavor-chip flavor-mixed"><i aria-hidden="true"></i>Frutas</span>
+                <span class="flavor-chip flavor-pitahaya"><i aria-hidden="true"></i>Pitahaya</span>
+                <span class="flavor-chip flavor-red"><i aria-hidden="true"></i>Frutos rojos</span>
+                <span class="flavor-chip flavor-mint"><i aria-hidden="true"></i>Hierbabuena</span>
+                <span class="flavor-chip flavor-orange"><i aria-hidden="true"></i>Naranja-mandarina</span>
+                <span class="flavor-chip flavor-peach"><i aria-hidden="true"></i>Melocotón</span>
+                <span class="flavor-chip flavor-kiwi"><i aria-hidden="true"></i>Kiwi</span>
+                <span class="flavor-chip flavor-blueberry"><i aria-hidden="true"></i>Arándano</span>
+              </div>
+            </div>
+
+          </aside>
+        </div>
+      </section>
+
+      <section class="signup-band" id="registro" aria-labelledby="signup-title">
+        <div class="section-copy">
+          <p class="eyebrow dark">Del juego al reveal</p>
+          <h2 id="signup-title">Primero jugás. Después desbloqueás el reveal.</h2>
+          <p>
+            La landing no revela todo de una vez. Te deja probar, desbloquear
+            pistas y activar el registro cuando ya existe mayor interés en el reveal.
+          </p>
+        </div>
+
+        <div class="reveal-flow" aria-label="Flujo de expectativa">
+          <article>
+            <span>01</span>
+            <strong>Atrapá sabores</strong>
+            <p>Los sabores actuales caen como pistas jugables.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <strong>Desbloqueá pistas</strong>
+            <p>Cada 4 frutas atrapadas abre una pista de lo nuevo que viene.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <strong>Recibí el reveal</strong>
+            <p>Dejá tus datos cuando se active la pista final del recorrido.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="challenge-band" id="reto" aria-labelledby="challenge-title">
+        <div class="challenge-copy">
+          <p class="eyebrow">Reto social</p>
+          <h2 id="challenge-title">Compartí tu teoría antes del reveal.</h2>
+          <p>
+            Después de desbloquear pistas, la landing propone llevar la conversación
+            a redes: el usuario genera un mensaje con su teoría, el hashtag de campaña
+            y la mención de la marca.
+          </p>
+        </div>
+        <div class="social-share-card" aria-label="Compartir teoría en redes">
+          <div class="share-message">
+            <span>Texto sugerido</span>
+            <strong>Mi teoría: LIF viene con sabores frescos, frutales y muy a mi manera.</strong>
+            <p id="theoryText">Creo que LIF viene con sabores nuevos que se sienten frescos, frutales y muy a mi manera. ¿Cuál será? #AlgoEstáPorCambiar @lifstevia</p>
+          </div>
+          <div class="share-actions" aria-label="Acciones para compartir">
+            <button class="primary-action share-native" id="shareTheory" type="button">
+              Compartir mi teoría
+            </button>
+            <button class="ghost-action copy-theory" id="copyTheory" type="button">
+              Copiar texto
+            </button>
+          </div>
+          <div class="social-links" aria-label="Redes sociales de LIF">
+            <a href="https://www.instagram.com/lifstevia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/lifstevia" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.tiktok.com/@lifstevia" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+          <p class="share-helper" id="shareStatus" role="status">
+            En móvil se abrirá el menú nativo para elegir la red o app disponible. En desktop, el texto queda listo para copiar y publicar.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="lead-dialog" id="leadDialog" aria-labelledby="lead-title">
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Cerrar">
+        ×
+      </button>
+      <div class="dialog-copy">
+        <p class="eyebrow dark" id="modalKicker">Tu resultado</p>
+        <h2 id="lead-title">Dejá tus datos para recibir el reveal.</h2>
+        <p id="modalResult">
+          Cuando LIF revele los nuevos sabores, te avisamos para que seas de los primeros en enterarte.
+        </p>
+      </div>
+      <form class="lead-form modal-form" id="leadForm">
+        <label>
+          Nombre
+          <input name="name" autocomplete="name" required />
+        </label>
+        <label>
+          Correo
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          Teléfono
+          <input name="phone" type="tel" autocomplete="tel" />
+        </label>
+        <label class="checkbox-line">
+          <input name="consent" type="checkbox" required />
+          <span>Acepto recibir noticias, dinámicas y novedades de lanzamiento de LIF.</span>
+        </label>
+        <button class="primary-action dark-action" type="submit">
+          Quiero recibir el reveal
+        </button>
+        <button class="ghost-action replay-action" id="playAgainFromModal" type="button">
+          Jugar otra vez
+        </button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <img src="./assets/lif-logo.png" alt="LIF" />
+      <p>Tomalo a tu manera · @lifstevia</p>
+    </footer>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
